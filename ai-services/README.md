@@ -1,1 +1,1 @@
-AI service folder initialized
+AI/ML services for the ElderCare platform.
