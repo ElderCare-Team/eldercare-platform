@@ -8,6 +8,16 @@ import ElderlyDashboard from './pages/Elderly/ElderlyDashboard'
 import BookingPage from './pages/Elderly/BookingPage'
 import MyBookings from './pages/Elderly/MyBookings'
 import CaregiverDashboard from './pages/Caregiver/CaregiverDashboard'
+import FamilyDashboard from "./pages/Family/FamilyDashboard";
+import AdminDashboard from "./pages/Admin/AdminDashboard";
+import ManageUsers from "./pages/Admin/ManageUsers";
+import ManageCaregivers from "./pages/Admin/ManageCaregivers";
+import ManageBookings from "./pages/Admin/ManageBookings";
+import ElderlyDetails from "./pages/Family/ElderlyDetails";
+import FamilyBookings from "./pages/Family/FamilyBookings";
+import CaregiverProfile from "./pages/Caregiver/CaregiverProfile";
+import CaregiverAvailability from "./pages/Caregiver/CaregiverAvailability";
+import VoiceAssistant from "./pages/Elderly/VoiceAssistant";
 
 function ComingSoon({ page }) {
   return (
@@ -56,7 +66,36 @@ function App() {
         path="*"
         element={<ComingSoon page="Page Not Found" />}
       />
+      <Route
+  path="/family/dashboard"
+  element={<FamilyDashboard />}
+/>
+    <Route
+  path="/admin/dashboard"
+  element={<AdminDashboard />}
+/>
+<Route path="/admin/users" element={<ManageUsers />} />
+<Route
+  path="/admin/caregivers"
+  element={<ManageCaregivers />}
+/>
+<Route
+  path="/admin/bookings"
+  element={<ManageBookings />}
+/>
+<Route path="/family/elderly-details" element={<ElderlyDetails />} />
+<Route path="/family/bookings" element={<FamilyBookings />} />
+<Route path="/caregiver/profile" element={<CaregiverProfile />} />
+<Route
+  path="/caregiver/availability"
+  element={<CaregiverAvailability />}
+/>
+<Route
+  path="/elderly/voice-assistant"
+  element={<VoiceAssistant />}
+/>
     </Routes>
+    
   )
 }
 
