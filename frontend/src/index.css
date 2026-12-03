@@ -1,0 +1,24 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #171A1F;
+  background: #F5F3EE;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
