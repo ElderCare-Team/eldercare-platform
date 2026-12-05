@@ -15,9 +15,11 @@ import {
   Activity,
   LogOut,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const FamilyDashboard = () => {
+  const location = useLocation();
+
   const elderly = {
     name: "Ramesh Kumar",
     age: 72,
@@ -60,6 +62,11 @@ const FamilyDashboard = () => {
       path: "/family/dashboard",
     },
     {
+      name: "Elderly Details",
+      icon: UserRound,
+      path: "/family/elderly-details",
+    },
+    {
       name: "Bookings",
       icon: CalendarDays,
       path: "/family/bookings",
@@ -70,9 +77,9 @@ const FamilyDashboard = () => {
       path: "/elderly/caregivers",
     },
     {
-      name: "Profile",
-      icon: UserRound,
-      path: "/family/profile",
+      name: "Notifications",
+      icon: Bell,
+      path: "/family/notifications",
     },
     {
       name: "Settings",
@@ -85,10 +92,11 @@ const FamilyDashboard = () => {
     <div className="min-h-screen bg-[#F5F3EE] text-[#171A1F] md:flex">
 
       {/* Sidebar */}
-      <aside className="w-full bg-[#171A1F] p-5 text-white md:min-h-screen md:w-64 md:shrink-0">
+      <aside className="flex w-full flex-col bg-[#171A1F] p-5 text-white md:min-h-screen md:w-64 md:shrink-0">
         <h1 className="mb-2 text-2xl font-bold text-[#0FA3A8]">
           ElderCare
         </h1>
+
         <p className="mb-8 text-sm text-gray-400">
           Family Portal
         </p>
@@ -96,13 +104,14 @@ const FamilyDashboard = () => {
         <nav className="space-y-2">
           {menuItems.map((item) => {
             const Icon = item.icon;
+            const active = location.pathname === item.path;
 
             return (
               <Link
                 key={item.name}
                 to={item.path}
                 className={`flex items-center gap-3 rounded-xl px-4 py-3 transition ${
-                  item.name === "Dashboard"
+                  active
                     ? "bg-[#087F8C] text-white"
                     : "text-gray-300 hover:bg-[#242A31]"
                 }`}
@@ -114,15 +123,13 @@ const FamilyDashboard = () => {
           })}
         </nav>
 
-        <button
-          className="mt-8 flex items-center gap-3 px-4 py-3 text-gray-300 hover:text-white"
-          onClick={() => {
-            window.location.href = "/login";
-          }}
+        <Link
+          to="/login"
+          className="mt-8 flex items-center gap-3 border-t border-gray-700 px-4 py-4 text-gray-300 hover:text-white md:mt-auto"
         >
           <LogOut size={19} />
           Logout
-        </button>
+        </Link>
       </aside>
 
       {/* Main Content */}
@@ -134,14 +141,19 @@ const FamilyDashboard = () => {
             <h2 className="text-2xl font-bold md:text-3xl">
               Family Dashboard
             </h2>
+
             <p className="mt-1 text-gray-500">
               Welcome back! Here's your loved one's care overview.
             </p>
           </div>
 
-          <button className="rounded-full bg-white p-3 shadow-sm">
+          <Link
+            to="/family/notifications"
+            className="rounded-full bg-white p-3 shadow-sm hover:bg-gray-100"
+            aria-label="Notifications"
+          >
             <Bell size={21} />
-          </button>
+          </Link>
         </header>
 
         {/* Elderly Profile */}
@@ -151,16 +163,26 @@ const FamilyDashboard = () => {
               <p className="mb-2 text-sm text-gray-400">
                 Elderly Person
               </p>
+
               <h3 className="text-2xl font-bold">
                 {elderly.name}
               </h3>
+
               <p className="mt-2 text-gray-300">
                 Age: {elderly.age} years
               </p>
+
               <p className="mt-1 flex items-center gap-2 text-sm text-gray-300">
                 <MapPin size={16} />
                 {elderly.location}
               </p>
+
+              <Link
+                to="/family/elderly-details"
+                className="mt-4 inline-block text-sm font-semibold text-[#20C5CE] hover:underline"
+              >
+                View Elderly Details →
+              </Link>
             </div>
 
             <div className="rounded-xl bg-[#087F8C] p-5">
@@ -206,6 +228,7 @@ const FamilyDashboard = () => {
                   <p className="text-sm text-gray-500">
                     {stat.title}
                   </p>
+
                   <Icon className="text-[#087F8C]" size={23} />
                 </div>
 
@@ -223,6 +246,7 @@ const FamilyDashboard = () => {
             <h3 className="text-xl font-bold">
               Current Caregiver
             </h3>
+
             <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
               Active
             </span>
@@ -238,6 +262,7 @@ const FamilyDashboard = () => {
                 <h4 className="font-semibold">
                   {elderly.caregiver}
                 </h4>
+
                 <p className="text-sm text-gray-500">
                   {elderly.caregiverRole}
                 </p>
@@ -315,6 +340,7 @@ const FamilyDashboard = () => {
         <section className="rounded-2xl bg-white p-6 shadow-sm">
           <div className="mb-5 flex items-center gap-3">
             <Activity className="text-[#087F8C]" size={23} />
+
             <h3 className="text-xl font-bold">
               Recent Care Activities
             </h3>
@@ -327,6 +353,7 @@ const FamilyDashboard = () => {
                   size={19}
                   className="shrink-0 text-green-600"
                 />
+
                 <p className="text-sm text-gray-600">
                   {activity}
                 </p>

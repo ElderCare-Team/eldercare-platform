@@ -5,7 +5,6 @@ import {
   Users,
   UserRound,
   CalendarDays,
-  Settings,
   LogOut,
   Bell,
   IndianRupee,
@@ -14,11 +13,13 @@ import {
   UserCheck,
   TrendingUp,
   Eye,
-  MoreHorizontal,
+  Settings,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const AdminDashboard = () => {
+  const location = useLocation();
+
   const stats = [
     {
       title: "Total Users",
@@ -51,7 +52,11 @@ const AdminDashboard = () => {
     { name: "Users", icon: Users, path: "/admin/users" },
     { name: "Caregivers", icon: UserRound, path: "/admin/caregivers" },
     { name: "Bookings", icon: CalendarDays, path: "/admin/bookings" },
-    { name: "Settings", icon: Settings, path: "/admin/settings" },
+    {
+      name: "Settings",
+      path: "/admin/settings",
+      icon: Settings,
+    }
   ];
 
   const recentBookings = [
@@ -99,7 +104,7 @@ const AdminDashboard = () => {
     <div className="min-h-screen bg-[#F5F3EE] text-[#171A1F] md:flex">
 
       {/* Sidebar */}
-      <aside className="w-full bg-[#171A1F] p-5 text-white md:min-h-screen md:w-64 md:shrink-0">
+      <aside className="flex w-full flex-col bg-[#171A1F] p-5 text-white md:min-h-screen md:w-64 md:shrink-0">
         <h1 className="mb-2 text-2xl font-bold text-[#0FA3A8]">
           ElderCare
         </h1>
@@ -111,13 +116,14 @@ const AdminDashboard = () => {
         <nav className="space-y-2">
           {menuItems.map((item) => {
             const Icon = item.icon;
+            const active = location.pathname === item.path;
 
             return (
               <Link
                 key={item.name}
                 to={item.path}
                 className={`flex items-center gap-3 rounded-xl px-4 py-3 transition ${
-                  item.name === "Dashboard"
+                  active
                     ? "bg-[#087F8C] text-white"
                     : "text-gray-300 hover:bg-[#242A31]"
                 }`}
@@ -131,7 +137,7 @@ const AdminDashboard = () => {
 
         <Link
           to="/login"
-          className="mt-8 flex items-center gap-3 px-4 py-3 text-gray-300 hover:text-white"
+          className="mt-8 flex items-center gap-3 border-t border-gray-700 px-4 py-4 text-gray-300 hover:text-white md:mt-auto"
         >
           <LogOut size={19} />
           Logout
@@ -152,9 +158,9 @@ const AdminDashboard = () => {
             </p>
           </div>
 
-          <button className="rounded-full bg-white p-3 shadow-sm">
-            <Bell size={21} />
-          </button>
+          <div className="rounded-full bg-white p-3 shadow-sm">
+            <Bell size={21} className="text-[#087F8C]" />
+          </div>
         </header>
 
         {/* Welcome Section */}
@@ -283,25 +289,11 @@ const AdminDashboard = () => {
                     key={booking.id}
                     className="border-b border-gray-100 text-sm"
                   >
-                    <td className="p-3 font-medium">
-                      {booking.id}
-                    </td>
-
-                    <td className="p-3">
-                      {booking.customer}
-                    </td>
-
-                    <td className="p-3">
-                      {booking.caregiver}
-                    </td>
-
-                    <td className="p-3">
-                      {booking.service}
-                    </td>
-
-                    <td className="p-3">
-                      {booking.date}
-                    </td>
+                    <td className="p-3 font-medium">{booking.id}</td>
+                    <td className="p-3">{booking.customer}</td>
+                    <td className="p-3">{booking.caregiver}</td>
+                    <td className="p-3">{booking.service}</td>
+                    <td className="p-3">{booking.date}</td>
 
                     <td className="p-3">
                       <span
@@ -312,12 +304,13 @@ const AdminDashboard = () => {
                     </td>
 
                     <td className="p-3">
-                      <button
-                        title="View booking"
-                        className="text-[#087F8C] hover:text-[#066873]"
+                      <Link
+                        to="/admin/bookings"
+                        title="View bookings"
+                        className="inline-block text-[#087F8C] hover:text-[#066873]"
                       >
                         <Eye size={18} />
-                      </button>
+                      </Link>
                     </td>
                   </tr>
                 ))}

@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard,
   CalendarDays,
@@ -13,13 +13,26 @@ import {
   Bell,
   BriefcaseBusiness,
   TrendingUp,
-  LogOut
+  LogOut,
+  Heart
 } from 'lucide-react'
 
 function CaregiverDashboard() {
+  const location = useLocation()
+
   const [bookings, setBookings] = useState(() => {
     return JSON.parse(localStorage.getItem('eldercareBookings') || '[]')
   })
+
+  const menuItems = [
+    { name: 'Dashboard', path: '/caregiver/dashboard', icon: LayoutDashboard },
+    { name: 'My Profile', path: '/caregiver/profile', icon: UserRound },
+    { name: 'Availability', path: '/caregiver/availability', icon: CalendarDays },
+    { name: 'My Schedule', path: '/caregiver/schedule', icon: Clock },
+    { name: 'Earnings', path: '/caregiver/earnings', icon: IndianRupee },
+    { name: 'Reviews', path: '/caregiver/reviews', icon: TrendingUp },
+    { name: 'Settings', path: '/caregiver/settings', icon: BriefcaseBusiness }
+  ]
 
   const updateRequest = (id, status) => {
     const updatedBookings = bookings.map((booking) =>
@@ -29,11 +42,7 @@ function CaregiverDashboard() {
     )
 
     setBookings(updatedBookings)
-
-    localStorage.setItem(
-      'eldercareBookings',
-      JSON.stringify(updatedBookings)
-    )
+    localStorage.setItem('eldercareBookings', JSON.stringify(updatedBookings))
   }
 
   const pendingBookings = bookings.filter(
@@ -42,10 +51,6 @@ function CaregiverDashboard() {
 
   const acceptedBookings = bookings.filter(
     (booking) => booking.caregiverStatus === 'Accepted'
-  )
-
-  const rejectedBookings = bookings.filter(
-    (booking) => booking.caregiverStatus === 'Rejected'
   )
 
   const earnings = acceptedBookings.reduce(
@@ -58,9 +63,10 @@ function CaregiverDashboard() {
 
       {/* Sidebar */}
       <aside className="flex w-full flex-col bg-[#171A1F] p-5 text-white md:min-h-screen md:w-64">
+
         <div className="mb-8 flex items-center gap-3">
           <div className="rounded-xl bg-[#087F8C] p-2">
-            <HeartIcon />
+            <Heart size={25} className="text-white" />
           </div>
           <div>
             <h1 className="text-xl font-bold">ElderCare</h1>
@@ -69,13 +75,25 @@ function CaregiverDashboard() {
         </div>
 
         <nav className="space-y-2">
-          <Link
-            to="/caregiver/dashboard"
-            className="flex items-center gap-3 rounded-xl bg-[#087F8C] px-4 py-3 font-semibold"
-          >
-            <LayoutDashboard size={19} />
-            Dashboard
-          </Link>
+          {menuItems.map((item) => {
+            const Icon = item.icon
+            const active = location.pathname === item.path
+
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`flex items-center gap-3 rounded-xl px-4 py-3 font-medium transition ${
+                  active
+                    ? 'bg-[#087F8C] text-white'
+                    : 'text-gray-300 hover:bg-[#242A31]'
+                }`}
+              >
+                <Icon size={19} />
+                {item.name}
+              </Link>
+            )
+          })}
 
           <a
             href="#requests"
@@ -83,22 +101,6 @@ function CaregiverDashboard() {
           >
             <BriefcaseBusiness size={19} />
             Booking Requests
-          </a>
-
-          <a
-            href="#earnings"
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-300 hover:bg-[#242A31]"
-          >
-            <IndianRupee size={19} />
-            Earnings
-          </a>
-
-          <a
-            href="#profile"
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-300 hover:bg-[#242A31]"
-          >
-            <UserRound size={19} />
-            My Profile
           </a>
         </nav>
 
@@ -174,7 +176,6 @@ function CaregiverDashboard() {
             color="text-[#087F8C]"
             bg="bg-[#E6F5F4]"
           />
-
         </section>
 
         {/* Booking Requests */}
@@ -197,10 +198,7 @@ function CaregiverDashboard() {
 
           {bookings.length === 0 ? (
             <div className="rounded-2xl bg-white px-6 py-14 text-center shadow-sm">
-              <BriefcaseBusiness
-                size={48}
-                className="mx-auto text-gray-300"
-              />
+              <BriefcaseBusiness size={48} className="mx-auto text-gray-300" />
               <h3 className="mt-4 text-xl font-bold text-[#171A1F]">
                 No Booking Requests
               </h3>
@@ -219,7 +217,6 @@ function CaregiverDashboard() {
                     className="rounded-2xl bg-white p-5 shadow-sm md:p-6"
                   >
                     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-
                       <div>
                         <h3 className="text-xl font-bold text-[#171A1F]">
                           {booking.caregiverName || 'Caregiver Request'}
@@ -243,43 +240,12 @@ function CaregiverDashboard() {
                     </div>
 
                     <div className="my-5 grid grid-cols-1 gap-5 border-y border-gray-100 py-5 sm:grid-cols-2 lg:grid-cols-3">
-
-                      <Detail
-                        icon={<CalendarDays />}
-                        label="Booking Date"
-                        value={booking.date}
-                      />
-
-                      <Detail
-                        icon={<Clock />}
-                        label="Preferred Time"
-                        value={booking.time}
-                      />
-
-                      <Detail
-                        icon={<BriefcaseBusiness />}
-                        label="Service"
-                        value={booking.service}
-                      />
-
-                      <Detail
-                        icon={<Clock />}
-                        label="Duration"
-                        value={`${booking.duration || 0} hours`}
-                      />
-
-                      <Detail
-                        icon={<MapPin />}
-                        label="Location"
-                        value={booking.address}
-                      />
-
-                      <Detail
-                        icon={<IndianRupee />}
-                        label="Estimated Payment"
-                        value={`₹${booking.totalCost || 0}`}
-                      />
-
+                      <Detail icon={<CalendarDays />} label="Booking Date" value={booking.date} />
+                      <Detail icon={<Clock />} label="Preferred Time" value={booking.time} />
+                      <Detail icon={<BriefcaseBusiness />} label="Service" value={booking.service} />
+                      <Detail icon={<Clock />} label="Duration" value={`${booking.duration || 0} hours`} />
+                      <Detail icon={<MapPin />} label="Location" value={booking.address} />
+                      <Detail icon={<IndianRupee />} label="Estimated Payment" value={`₹${booking.totalCost || 0}`} />
                     </div>
 
                     {status === 'Pending' && (
@@ -301,7 +267,6 @@ function CaregiverDashboard() {
                         </button>
                       </div>
                     )}
-
                   </div>
                 )
               })}
@@ -333,15 +298,21 @@ function CaregiverDashboard() {
           </p>
         </section>
 
-        {/* Profile Placeholder */}
+        {/* Profile */}
         <section id="profile" className="mt-8 rounded-2xl bg-white p-6 shadow-sm">
           <div className="flex items-center gap-3">
             <UserRound className="text-[#087F8C]" size={25} />
             <div>
               <h2 className="font-bold text-[#171A1F]">My Profile</h2>
               <p className="text-sm text-gray-500">
-                Caregiver profile management will be added next.
+                Manage your caregiver profile and personal information.
               </p>
+              <Link
+                to="/caregiver/profile"
+                className="mt-3 inline-block font-semibold text-[#087F8C] hover:underline"
+              >
+                View Profile →
+              </Link>
             </div>
           </div>
         </section>
@@ -349,10 +320,6 @@ function CaregiverDashboard() {
       </main>
     </div>
   )
-}
-
-function HeartIcon() {
-  return <UserRound size={25} className="text-white" />
 }
 
 function StatCard({ title, value, icon, color, bg }) {
