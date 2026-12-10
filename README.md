@@ -52,10 +52,10 @@ ElderCare aims to simplify access to these services through a centralized platfo
 
 ## 7. Team Members
 
-- Pavani — Team Lead
-- Nikitha — Team Member
-- Yaki — Team Member
-- Anish — Team Member
+- Pavani — AI Developer(Team Lead)
+- Nikitha — Testing and Documentation
+- Yaki — Frontend Developer
+- Anish — Backend Developer
 
 ## 8. Project Status
 
