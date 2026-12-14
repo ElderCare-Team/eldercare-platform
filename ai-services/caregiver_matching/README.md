@@ -1,8 +1,8 @@
 # Caregiver Matching Module
 
-**Version:** V1.1  
-**Status:** Implemented – Ready for Integration  
-**Method:** Rule-Based Matching  
+**Version:** V1.1
+**Status:** Implemented – Ready for Integration
+**Method:** Rule-Based Matching 
 **Owner:** Pavani – AI/ML Team
 
 ## 1. Overview
